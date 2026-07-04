@@ -1,0 +1,17 @@
+[package]
+name = "matchcore-types"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Core domain types for MatchCore: order/price/quantity newtypes, order-book commands, and event-sourced engine events with compile-time-enforced invariants."
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

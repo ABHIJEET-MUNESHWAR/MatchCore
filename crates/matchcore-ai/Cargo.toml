@@ -1,0 +1,25 @@
+[package]
+name = "matchcore-ai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "MatchCore generative-AI market advisor: a heuristic liquidity/spread analyst with an optional LLM backend that gracefully degrades to the heuristic on any failure."
+
+[features]
+default = []
+llm = ["dep:reqwest", "dep:serde_json"]
+
+[dependencies]
+matchcore-types = { workspace = true }
+matchcore-resilience = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }

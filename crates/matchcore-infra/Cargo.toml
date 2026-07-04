@@ -1,0 +1,29 @@
+[package]
+name = "matchcore-infra"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "MatchCore infrastructure adapters: in-memory and Postgres write-ahead logs, a broadcast event sink/stream, and an in-memory CQRS read model."
+
+[features]
+default = []
+postgres = ["dep:sqlx"]
+
+[dependencies]
+matchcore-types = { workspace = true }
+matchcore-core = { workspace = true }
+async-trait = { workspace = true }
+parking_lot = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread"] }
+chrono = { workspace = true }

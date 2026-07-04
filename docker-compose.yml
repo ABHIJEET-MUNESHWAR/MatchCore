@@ -1,0 +1,39 @@
+services:
+  matchcore-node:
+    build: .
+    image: matchcore-node:latest
+    container_name: matchcore-node
+    ports:
+      - "8080:8080"
+    environment:
+      MATCHCORE_ADDR: 0.0.0.0:8080
+      RUST_LOG: info,matchcore=debug
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: matchcore-prometheus
+    profiles: ["monitoring"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - matchcore-node
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: matchcore-postgres
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: matchcore
+      POSTGRES_PASSWORD: matchcore
+      POSTGRES_DB: matchcore
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./migrations:/docker-entrypoint-initdb.d:ro

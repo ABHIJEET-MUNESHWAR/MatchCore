@@ -1,0 +1,27 @@
+[package]
+name = "matchcore-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "MatchCore domain core: a price-time CLOB matching engine, a single-writer sequencer, a pre-trade risk gate, and event-sourced ports (write-ahead log, event sink, read model) with a deterministic replay path."
+
+[dependencies]
+matchcore-types = { workspace = true }
+matchcore-resilience = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+metrics = { workspace = true }
+futures = { workspace = true }
+tokio-stream = { workspace = true }
+tokio = { workspace = true, features = ["sync"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread"] }
+mockall = { workspace = true }
+parking_lot = { workspace = true }

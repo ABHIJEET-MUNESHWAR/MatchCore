@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "MatchCore",
+    "description": "GraphQL API for the MatchCore deterministic CLOB exchange spine.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Metrics",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/metrics", "host": ["{{baseUrl}}"], "path": ["metrics"] }
+      }
+    },
+    {
+      "name": "Query - apiVersion + exchangeStats",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ apiVersion exchangeStats { commandsSequenced ordersAccepted trades tradedNotional acceptanceRate } }\"}"
+        }
+      }
+    },
+    {
+      "name": "Mutation - submitOrder (limit buy)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation($o: NewOrderInput!) { submitOrder(order: $o) { orderId status filledQuantity trades lastSequence } }\",\"variables\":{\"o\":{\"client\":\"acct-1\",\"symbol\":\"SOL-USDC\",\"side\":\"BUY\",\"orderType\":\"LIMIT\",\"price\":1000,\"quantity\":5,\"timeInForce\":\"GTC\"}}}"
+        }
+      }
+    },
+    {
+      "name": "Mutation - submitOrder (market sell)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation($o: NewOrderInput!) { submitOrder(order: $o) { orderId status filledQuantity trades } }\",\"variables\":{\"o\":{\"client\":\"acct-2\",\"symbol\":\"SOL-USDC\",\"side\":\"SELL\",\"orderType\":\"MARKET\",\"quantity\":3,\"timeInForce\":\"IOC\"}}}"
+        }
+      }
+    },
+    {
+      "name": "Mutation - cancelOrder",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation { cancelOrder(orderId: 1) { orderId status } }\"}"
+        }
+      }
+    },
+    {
+      "name": "Query - topOfBook",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ topOfBook(symbol: \\\"SOL-USDC\\\") { symbol bestBid bestAsk } }\"}"
+        }
+      }
+    },
+    {
+      "name": "Query - recentTrades",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ recentTrades(limit: 10) { sequence symbol price quantity notional } }\"}"
+        }
+      }
+    },
+    {
+      "name": "Query - marketAdvice (AI)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ marketAdvice(symbol: \\\"SOL-USDC\\\") { summary signal confidence } }\"}"
+        }
+      }
+    }
+  ]
+}
